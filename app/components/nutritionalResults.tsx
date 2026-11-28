@@ -102,12 +102,12 @@ export function NutritionalResults({
     return (
       <p
         key={id}
-        className={`inline-flex w-full border-slate-800 py-2 ${
+        className={`inline-flex w-full border-hike-pebble py-2 ${
           isLast ? '' : 'border-b'
         }`}
       >
         {label}:
-        <span className={`inline-block w-32 ml-auto ${colors[level].text}`}>
+        <span className={`inline-block w-32 ml-auto font-mono ${colors[level].text}`}>
           {value.toFixed(decimals)} {unit}
         </span>
         <span className={`ml-2 ${colors[level].fill}`}>
@@ -118,7 +118,7 @@ export function NutritionalResults({
   };
 
   return (
-    <div className='bg-white border-slate-800 border-2 p-1'>
+    <div className='bg-hike-surface border-hike-pebble border-2 rounded p-1'>
       {[
         {
           label: 'Densidad calórica',

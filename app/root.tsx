@@ -1,6 +1,6 @@
 import {
-  Links,
   type LinksFunction,
+  Links,
   Meta,
   Outlet,
   Scripts,
@@ -12,6 +12,7 @@ import './tailwind.css';
 export const links: LinksFunction = () => [
   { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
   { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+  { rel: 'preconnect', href: 'https://api.fontshare.com' },
   { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
   {
     rel: 'preconnect',
@@ -20,20 +21,24 @@ export const links: LinksFunction = () => [
   },
   {
     rel: 'stylesheet',
-    href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap',
+    href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;500;700&display=swap',
+  },
+  {
+    rel: 'stylesheet',
+    href: 'https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap',
   },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='en'>
+    <html lang='es'>
       <head>
         <meta charSet='utf-8' />
         <meta name='viewport' content='width=device-width, initial-scale=1' />
         <Meta />
         <Links />
       </head>
-      <body>
+      <body className='bg-hike-canvas text-hike-dark font-sans antialiased min-h-screen'>
         {children}
         <ScrollRestoration />
         <Scripts />
