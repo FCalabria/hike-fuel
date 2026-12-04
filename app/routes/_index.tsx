@@ -7,6 +7,7 @@ import LoadingIcon from '~/icons/loading';
 import PhotoIcon from '~/icons/photo';
 import TrashIcon from '~/icons/trash';
 import { calculateNutritionalInfo } from '~/utils/nutritionalInfoCalculator';
+import { fetchJson } from '~/utils/api';
 import { ReadImagePayloadTransformed } from './readImage';
 import { type NutritionalData } from '~/sharedTypes';
 import { Header } from '~/components/header';
@@ -89,24 +90,30 @@ export default function Index() {
     setFoods(foodsCopy);
   };
 
-  const handleChangeFood = (newFoodData: Food, i: number) => {
-    const foodsCopy = [...foods];
-    foodsCopy[i] = newFoodData;
-    setFoods(foodsCopy);
+  const handleChangeFood = (
+    updater: (current: Food) => Food,
+    i: number
+  ) => {
+    setFoods((prev) => {
+      const foodsCopy = [...prev];
+      if (foodsCopy[i]) {
+        foodsCopy[i] = updater(foodsCopy[i]);
+      }
+      return foodsCopy;
+    });
   };
 
   const handleAddFoodFromPicture = async (img?: string | null) => {
     if (!img) return;
     setLoadingImage(true);
     try {
-      const response = await fetch('/readImage', {
-        method: 'POST',
-        body: img,
-      });
-      if (!response.ok) {
-        throw new Error(response.statusText);
-      }
-      const result = (await response.json()) as ReadImagePayloadTransformed;
+      const result = await fetchJson<ReadImagePayloadTransformed>(
+        '/readImage',
+        {
+          method: 'POST',
+          body: img,
+        }
+      );
       if (!result) {
         throw new Error('Empty server response');
       }
@@ -133,14 +140,31 @@ export default function Index() {
               key={food.id}
             >
               <NutritionalInfo
+                title={food.title}
                 onNutritionChange={(newNutritionalData) => {
                   handleChangeFood(
-                    { ...food, nutritionalData: newNutritionalData },
+                    (current) => ({
+                      ...current,
+                      nutritionalData: newNutritionalData,
+                    }),
                     i
                   );
                 }}
                 onTitleChange={(newTitle) => {
-                  handleChangeFood({ ...food, title: newTitle }, i);
+                  handleChangeFood(
+                    (current) => ({ ...current, title: newTitle }),
+                    i
+                  );
+                }}
+                onSelectFood={(newTitle, newNutritionalData) => {
+                  handleChangeFood(
+                    (current) => ({
+                      ...current,
+                      title: newTitle,
+                      nutritionalData: newNutritionalData,
+                    }),
+                    i
+                  );
                 }}
                 nutritionalData={food.nutritionalData}
               />
