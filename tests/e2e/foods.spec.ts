@@ -118,4 +118,68 @@ test.describe('Hike Fuel - Core Flows', () => {
     await expect(page.getByPlaceholder('Alimento')).toHaveCount(1);
     await expect(page.getByLabel('Eliminar comida')).toHaveCount(0);
   });
+
+  test('6. should search foods, allow closing without selecting, and fill form on selection', async ({
+    page,
+  }) => {
+    await page.route('**/searchFoods?*', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          results: [
+            {
+              id: '111',
+              source: 'openfoodfacts',
+              name: 'Uvas pasas',
+              brand: 'Hacendado',
+              kcal: 299,
+              unitLabel: '100gr',
+              nutritionalData: {
+                quantity: '100',
+                energy: '299',
+                fats: '0.5',
+                carbs: '79',
+                sugar: '59',
+                protein: '3.1',
+                salt: '0.03',
+              },
+            },
+          ],
+        }),
+      });
+    });
+
+    const foodInput = page.getByPlaceholder('Alimento');
+    await foodInput.fill('Uvas');
+
+    // Dropdown opens with name and right-aligned kcal/100gr
+    const listbox = page.getByRole('listbox', {
+      name: 'Resultados de alimentos',
+    });
+    await expect(listbox).toBeVisible();
+    await expect(listbox.getByText('Uvas pasas')).toBeVisible();
+    await expect(listbox.getByText('299 kcal/100gr')).toBeVisible();
+
+    // Closing without selecting keeps typed text and empty form
+    await page.getByRole('button', { name: 'Cerrar resultados' }).click();
+    await expect(listbox).toBeHidden();
+    await expect(foodInput).toHaveValue('Uvas');
+    await expect(page.getByLabel('Energía')).toHaveValue('');
+
+    // Re-trigger search and select result
+    await foodInput.fill('Uvas p');
+    await expect(listbox).toBeVisible();
+    await listbox.getByRole('option').first().click();
+
+    await expect(listbox).toBeHidden();
+    await expect(foodInput).toHaveValue('Uvas pasas');
+    await expect(page.getByLabel('Porción')).toHaveValue('100');
+    await expect(page.getByLabel('Energía')).toHaveValue('299');
+    await expect(page.getByLabel('Grasas')).toHaveValue('0.5');
+    await expect(page.getByLabel('Hidratos de carbono')).toHaveValue('79');
+    await expect(page.getByLabel('de los cuales, azúcares')).toHaveValue('59');
+    await expect(page.getByLabel('Proteinas')).toHaveValue('3.1');
+    await expect(page.getByLabel('Sal')).toHaveValue('0.03');
+  });
 });

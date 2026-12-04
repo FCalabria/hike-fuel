@@ -89,10 +89,17 @@ export default function Index() {
     setFoods(foodsCopy);
   };
 
-  const handleChangeFood = (newFoodData: Food, i: number) => {
-    const foodsCopy = [...foods];
-    foodsCopy[i] = newFoodData;
-    setFoods(foodsCopy);
+  const handleChangeFood = (
+    updater: (current: Food) => Food,
+    i: number
+  ) => {
+    setFoods((prev) => {
+      const foodsCopy = [...prev];
+      if (foodsCopy[i]) {
+        foodsCopy[i] = updater(foodsCopy[i]);
+      }
+      return foodsCopy;
+    });
   };
 
   const handleAddFoodFromPicture = async (img?: string | null) => {
@@ -133,14 +140,31 @@ export default function Index() {
               key={food.id}
             >
               <NutritionalInfo
+                title={food.title}
                 onNutritionChange={(newNutritionalData) => {
                   handleChangeFood(
-                    { ...food, nutritionalData: newNutritionalData },
+                    (current) => ({
+                      ...current,
+                      nutritionalData: newNutritionalData,
+                    }),
                     i
                   );
                 }}
                 onTitleChange={(newTitle) => {
-                  handleChangeFood({ ...food, title: newTitle }, i);
+                  handleChangeFood(
+                    (current) => ({ ...current, title: newTitle }),
+                    i
+                  );
+                }}
+                onSelectFood={(newTitle, newNutritionalData) => {
+                  handleChangeFood(
+                    (current) => ({
+                      ...current,
+                      title: newTitle,
+                      nutritionalData: newNutritionalData,
+                    }),
+                    i
+                  );
                 }}
                 nutritionalData={food.nutritionalData}
               />
