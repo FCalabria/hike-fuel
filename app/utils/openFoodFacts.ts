@@ -12,6 +12,7 @@ export interface OpenFoodFactsProduct {
   protein_g: number;
   sodium_mg: number;
   image_url: string | null;
+  nutrition_per_serving?: boolean;
 }
 
 export interface SearchOptions {
@@ -89,6 +90,7 @@ export function formatOpenFoodFactsProduct(raw: {
   brands?: string;
   nutriments?: Record<string, unknown>;
   serving_size?: string;
+  nutrition_data_per?: string;
   image_front_small_url?: string;
   image_url?: string;
 }): OpenFoodFactsProduct | null {
@@ -101,6 +103,12 @@ export function formatOpenFoodFactsProduct(raw: {
   if (!name.trim()) return null;
 
   const nutriments = raw.nutriments || {};
+  const has100gEnergy =
+    nutriments['energy-kcal_100g'] !== undefined ||
+    nutriments['energy-kj_100g'] !== undefined ||
+    nutriments['energy_100g'] !== undefined;
+  const isPerServingOnly =
+    raw.nutrition_data_per === 'serving' && !has100gEnergy;
 
   return {
     code: raw.code || '',
@@ -114,6 +122,7 @@ export function formatOpenFoodFactsProduct(raw: {
     protein_g: parseSafeNumber(nutriments['proteins_100g'] ?? nutriments['proteins']),
     sodium_mg: parseSodiumMg(nutriments),
     image_url: raw.image_front_small_url || raw.image_url || null,
+    ...(isPerServingOnly ? { nutrition_per_serving: true } : {}),
   };
 }
 
@@ -125,7 +134,7 @@ export async function fetchProductByBarcode(
   if (!cleanBarcode) return null;
 
   try {
-    const url = `${BASE_URL}/api/v2/product/${encodeURIComponent(cleanBarcode)}.json?fields=code,product_name,product_name_es,product_name_en,brands,nutriments,serving_size,image_front_small_url,image_url`;
+    const url = `${BASE_URL}/api/v2/product/${encodeURIComponent(cleanBarcode)}.json?fields=code,product_name,product_name_es,product_name_en,brands,nutriments,serving_size,nutrition_data_per,image_front_small_url,image_url`;
     const response = await fetchFn(url, {
       headers: {
         'User-Agent': DEFAULT_USER_AGENT,
@@ -164,7 +173,7 @@ export async function searchOpenFoodFacts(
     const params = new URLSearchParams({
       search_terms: trimmed,
       fields:
-        'code,product_name,product_name_es,product_name_en,brands,nutriments,serving_size,image_front_small_url,image_url',
+        'code,product_name,product_name_es,product_name_en,brands,nutriments,serving_size,nutrition_data_per,image_front_small_url,image_url',
       page_size: String(pageSize),
       page: String(page),
     });

@@ -7,6 +7,7 @@ import LoadingIcon from '~/icons/loading';
 import PhotoIcon from '~/icons/photo';
 import TrashIcon from '~/icons/trash';
 import { calculateNutritionalInfo } from '~/utils/nutritionalInfoCalculator';
+import { fetchJson } from '~/utils/api';
 import { ReadImagePayloadTransformed } from './readImage';
 import { type NutritionalData } from '~/sharedTypes';
 import { Header } from '~/components/header';
@@ -106,14 +107,13 @@ export default function Index() {
     if (!img) return;
     setLoadingImage(true);
     try {
-      const response = await fetch('/readImage', {
-        method: 'POST',
-        body: img,
-      });
-      if (!response.ok) {
-        throw new Error(response.statusText);
-      }
-      const result = (await response.json()) as ReadImagePayloadTransformed;
+      const result = await fetchJson<ReadImagePayloadTransformed>(
+        '/readImage',
+        {
+          method: 'POST',
+          body: img,
+        }
+      );
       if (!result) {
         throw new Error('Empty server response');
       }

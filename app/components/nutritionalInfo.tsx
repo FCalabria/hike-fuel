@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useFetch } from '~/hooks/useFetch';
 import { type FoodSearchResult } from '~/routes/searchFoods';
 import { type NutritionalData, type NutritionalValues } from '~/sharedTypes';
 
@@ -84,22 +85,28 @@ export function NutritionalInfo({
   nutritionalData: NutritionalData;
 }) {
   const [formErrors, setFormErrors] = useState(getInitialErrors);
-  const [results, setResults] = useState<FoodSearchResult[]>([]);
   const [isOpen, setIsOpen] = useState(false);
-  const [isSearching, setIsSearching] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
+
+  const {
+    data: searchResponse,
+    isLoading: isSearching,
+    execute: executeSearch,
+    abort: abortSearch,
+    reset: resetSearch,
+  } = useFetch<{ results?: FoodSearchResult[] }>();
+
+  const results = searchResponse?.results ?? [];
 
   const containerRef = useRef<HTMLDivElement>(null);
   const shouldSearchRef = useRef(false);
-  const abortControllerRef = useRef<AbortController | null>(null);
   const listboxId = useId();
 
-  const closeDropdown = () => {
-    abortControllerRef.current?.abort();
+  const closeDropdown = useCallback(() => {
+    abortSearch();
     setIsOpen(false);
-    setIsSearching(false);
     setActiveIndex(-1);
-  };
+  }, [abortSearch]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -113,58 +120,27 @@ export function NutritionalInfo({
 
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  }, [closeDropdown]);
 
   useEffect(() => {
     if (!shouldSearchRef.current) return;
 
     const trimmed = title.trim();
     if (trimmed.length < 2) {
-      abortControllerRef.current?.abort();
-      setResults([]);
+      resetSearch();
       setIsOpen(false);
-      setIsSearching(false);
       setActiveIndex(-1);
       return;
     }
 
     const timer = setTimeout(async () => {
-      abortControllerRef.current?.abort();
-      const controller = new AbortController();
-      abortControllerRef.current = controller;
-
-      setIsSearching(true);
       setIsOpen(true);
       setActiveIndex(-1);
-
-      try {
-        const response = await fetch(
-          `/searchFoods?q=${encodeURIComponent(trimmed)}`,
-          { signal: controller.signal }
-        );
-        if (!response.ok) {
-          throw new Error(`Search failed: ${response.status}`);
-        }
-        const data = (await response.json()) as {
-          results?: FoodSearchResult[];
-        };
-        if (!controller.signal.aborted && shouldSearchRef.current) {
-          setResults(data.results ?? []);
-          setIsOpen(true);
-        }
-      } catch (error) {
-        if ((error as Error).name !== 'AbortError') {
-          setResults([]);
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setIsSearching(false);
-        }
-      }
+      await executeSearch(`/searchFoods?q=${encodeURIComponent(trimmed)}`);
     }, 350);
 
     return () => clearTimeout(timer);
-  }, [title]);
+  }, [title, executeSearch, resetSearch]);
 
   const handleTitleChange = (newTitle: string) => {
     shouldSearchRef.current = true;
@@ -174,7 +150,7 @@ export function NutritionalInfo({
   const handleSelectResult = (item: FoodSearchResult) => {
     shouldSearchRef.current = false;
     closeDropdown();
-    setResults([]);
+    resetSearch();
     setFormErrors(getInitialErrors());
     if (onSelectFood) {
       onSelectFood(item.name, item.nutritionalData);
@@ -250,7 +226,7 @@ export function NutritionalInfo({
             <div className='flex items-center justify-between px-3 py-1.5 border-b border-hike-pebble bg-hike-canvas text-xs text-hike-muted'>
               <span>
                 {isSearching
-                  ? 'Buscando en Open Food Facts...'
+                  ? 'Buscando...'
                   : `${results.length} ${
                       results.length === 1 ? 'resultado' : 'resultados'
                     }`}

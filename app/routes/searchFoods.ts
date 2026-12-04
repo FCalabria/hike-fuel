@@ -25,6 +25,12 @@ export function mapOpenFoodFactsToSearchResult(
   index: number
 ): FoodSearchResult {
   const saltGrams = Math.round((product.sodium_mg / 400) * 100) / 100;
+  const baseQuantity = product.nutrition_per_serving
+    ? product.serving_size_g
+    : 100;
+  const unitLabel = product.nutrition_per_serving
+    ? `${formatNumberInput(baseQuantity)}gr`
+    : '100gr';
 
   return {
     id: product.code || `off-${index}-${product.name}`,
@@ -32,9 +38,9 @@ export function mapOpenFoodFactsToSearchResult(
     name: product.name,
     brand: product.brand,
     kcal: Math.round(product.calories_kcal),
-    unitLabel: '100gr',
+    unitLabel,
     nutritionalData: {
-      quantity: '100',
+      quantity: formatNumberInput(baseQuantity),
       energy: formatNumberInput(product.calories_kcal),
       fats: formatNumberInput(product.fat_g),
       carbs: formatNumberInput(product.carbs_g),

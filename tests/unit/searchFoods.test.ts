@@ -69,6 +69,30 @@ describe('searchFoods route', () => {
       expect(result.id).toBe('off-2-Uvas pasas');
       expect(result.nutritionalData.salt).toBe('0.03');
     });
+
+    it('should use serving_size_g and unit label when nutrition_per_serving is true', () => {
+      const result = mapOpenFoodFactsToSearchResult(
+        {
+          code: '222',
+          name: 'Barrita',
+          brand: null,
+          serving_size_g: 45,
+          calories_kcal: 190,
+          carbs_g: 22,
+          sugars_g: 10,
+          fat_g: 7,
+          protein_g: 8,
+          sodium_mg: 80,
+          image_url: null,
+          nutrition_per_serving: true,
+        },
+        0
+      );
+
+      expect(result.unitLabel).toBe('45gr');
+      expect(result.nutritionalData.quantity).toBe('45');
+      expect(result.nutritionalData.energy).toBe('190');
+    });
   });
 
   describe('loader', () => {
