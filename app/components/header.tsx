@@ -55,8 +55,8 @@ export function Header() {
       >
         <LogoIcon className='h-9 w-auto shrink-0' />
         <span>
-          <span className='text-[#231B15]'>Hike</span>{' '}
-          <span className='text-[#F28B24] -ml-[0.16em]'>Fuel</span>
+          <span className='text-hike-dark'>Hike</span>{' '}
+          <span className='text-hike-amber -ml-[0.16em]'>Fuel</span>
         </span>
       </h1>
       <div ref={menuRef} className='ml-auto relative'>
@@ -81,7 +81,7 @@ export function Header() {
           id='userMenu'
           role='menu'
           aria-labelledby='userMenuButton'
-          className={`absolute py-2 px-4 mt-2 right-0 bg-white rounded-sm shadow-md ${
+          className={`absolute py-2 px-4 mt-2 right-0 bg-hike-surface border border-hike-pebble rounded-sm shadow-md z-10 ${
             !menuVisible && 'hidden'
           }`}
         >

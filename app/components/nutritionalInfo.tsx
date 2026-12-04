@@ -107,9 +107,9 @@ export function NutritionalInfo({
   };
 
   return (
-    <div className='bg-white border-slate-800 border-2 p-1'>
+    <div className='bg-hike-surface border-hike-pebble border-2 rounded p-1'>
       <input
-        className='text-xl font-semibold border-b-2 border-slate-800 w-full pt-1 pb-2'
+        className='text-xl font-display font-semibold border-b-2 border-hike-pebble w-full pt-1 pb-2 bg-transparent placeholder:text-hike-muted'
         type='text'
         placeholder='Alimento'
         value={title}
@@ -118,7 +118,7 @@ export function NutritionalInfo({
       {rows.map(({ id, label, placeholder, unit, style, step }) => (
         <div
           key={id}
-          className={`flex border-slate-800 items-baseline ${style}`}
+          className={`flex border-hike-pebble items-baseline ${style}`}
         >
           <label htmlFor={id} className='grow py-2'>
             {label}
@@ -126,8 +126,8 @@ export function NutritionalInfo({
           <input
             id={id}
             name={id}
-            className={`w-20 text-right p-0.5 rounded ${
-              formErrors[id] ? 'border-2 border-red-700' : ''
+            className={`w-20 text-right font-mono p-0.5 rounded bg-transparent ${
+              formErrors[id] ? 'border-2 border-hike-terracotta' : ''
             }`}
             type='number'
             placeholder={placeholder}
@@ -141,7 +141,7 @@ export function NutritionalInfo({
             min='0'
             step={`${step || 0.1}`}
           />
-          <p className='pl-1'>{unit}</p>
+          <p className='pl-1 text-hike-muted text-sm'>{unit}</p>
         </div>
       ))}
     </div>
