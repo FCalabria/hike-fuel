@@ -49,7 +49,7 @@ test.describe('Hike Fuel - Core Flows', () => {
     await expect(page.getByLabel('Eliminar comida')).toHaveCount(2);
 
     // Visual snapshot: two food cards layout
-    await expect(page.locator('.max-w-2xl')).toHaveScreenshot('two-foods-added.png');
+    await expect(page.locator('main')).toHaveScreenshot('two-foods-added.png');
   });
 
   test('3. should delete a food item and hide delete button when 1 food remains', async ({ page }) => {
@@ -100,7 +100,7 @@ test.describe('Hike Fuel - Core Flows', () => {
     await expect(page.getByText('5.00 kcal/gr')).toBeVisible();
 
     // Visual snapshot: calculated evaluation results
-    await expect(page.locator('.max-w-2xl')).toHaveScreenshot('evaluation-results.png');
+    await expect(page.locator('main')).toHaveScreenshot('evaluation-results.png');
   });
 
   test('5. should handle multiple foods addition, deletion, and recalculation', async ({ page }) => {

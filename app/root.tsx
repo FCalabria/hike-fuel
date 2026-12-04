@@ -6,6 +6,8 @@ import {
   Scripts,
   ScrollRestoration,
 } from 'react-router';
+import { Footer } from '~/components/footer';
+import { Header } from '~/components/header';
 import './index.css';
 import './tailwind.css';
 
@@ -48,5 +50,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <div className='min-h-screen flex flex-col'>
+      <Header />
+      <main className='flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8'>
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
+  );
 }
