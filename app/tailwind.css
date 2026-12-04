@@ -10,10 +10,10 @@
     @apply py-2 px-5 font-semibold rounded-sm transition-colors duration-150;
   }
   .btn-primary {
-    @apply bg-hike-amber text-hike-dark hover:bg-hike-amber-hover focus:bg-hike-amber-hover;
+    @apply bg-hike-amber text-hike-dark hover:bg-hike-amber-deep focus:bg-hike-amber-deep;
   }
   .btn-destructive {
-    @apply bg-hike-terracotta text-white hover:bg-hike-terracotta-hover focus:bg-hike-terracotta-hover;
+    @apply bg-hike-terracotta text-white hover:bg-hike-terracotta-deep focus:bg-hike-terracotta-deep;
   }
   .btn-secondary {
     @apply bg-transparent text-hike-dark hover:bg-hike-amber-light focus:bg-hike-amber-light;

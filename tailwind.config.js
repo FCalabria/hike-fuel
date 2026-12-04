@@ -8,7 +8,7 @@ export default {
           dark: '#231B15',
           amber: {
             DEFAULT: '#F28B24',
-            hover: '#D97314',
+            deep: '#D97314',
             light: '#FDF6E7',
           },
           sage: {
@@ -17,7 +17,7 @@ export default {
           },
           terracotta: {
             DEFAULT: '#C84B31',
-            hover: '#A63820',
+            deep: '#A63820',
             light: '#FCEEEB',
           },
           creek: {
