@@ -107,9 +107,9 @@ export function NutritionalInfo({
   };
 
   return (
-    <div className='bg-hike-surface border-hike-pebble border-2 rounded p-1'>
+    <div className='bg-hike-surface border border-hike-pebble rounded-lg p-4 sm:p-5 shadow-sm'>
       <input
-        className='text-xl font-display font-semibold border-b-2 border-hike-pebble w-full pt-1 pb-2 bg-transparent placeholder:text-hike-muted'
+        className='text-xl font-display font-semibold border-b-2 border-hike-pebble w-full pb-2 mb-1 bg-transparent placeholder:text-hike-muted focus:outline-none focus:border-hike-amber transition-colors'
         type='text'
         placeholder='Alimento'
         value={title}
