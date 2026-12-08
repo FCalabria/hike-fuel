@@ -9,7 +9,6 @@ import TrashIcon from '~/icons/trash';
 import { calculateNutritionalInfo } from '~/utils/nutritionalInfoCalculator';
 import { ReadImagePayloadTransformed } from './readImage';
 import { type NutritionalData } from '~/sharedTypes';
-import { Header } from '~/components/header';
 
 export const meta: MetaFunction = () => {
   return [
@@ -119,17 +118,19 @@ export default function Index() {
   };
 
   return (
-    <div className='min-h-screen bg-hike-canvas text-hike-dark py-6 px-4'>
-      <div className='max-w-2xl mx-auto'>
-        <Header />
-        <div className='space-y-3'>
+    <div className='grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start'>
+      <section className='lg:col-span-7 space-y-4'>
+        <h2 className='text-xl font-display font-bold text-hike-dark'>
+          Alimentos
+        </h2>
+        <div className='space-y-4'>
           <ImageLoader
             ref={imageLoaderRef}
             onChange={handleAddFoodFromPicture}
           />
           {foods.map((food, i) => (
             <div
-              className='grid grid-cols-[1fr_min-content] items-start gap-x-1.5'
+              className='grid grid-cols-[1fr_min-content] items-start gap-x-2'
               key={food.id}
             >
               <NutritionalInfo
@@ -146,7 +147,7 @@ export default function Index() {
               />
               {foods.length > 1 ? (
                 <button
-                  className='btn btn-destructive btn-icon'
+                  className='btn btn-destructive btn-icon mt-1'
                   aria-label='Eliminar comida'
                   onClick={() => {
                     handleRemoveFood(i);
@@ -157,7 +158,7 @@ export default function Index() {
               ) : null}
             </div>
           ))}
-          <div className='flex space-x-2 pt-1'>
+          <div className='flex flex-wrap gap-2 pt-1'>
             <button className='btn btn-primary' onClick={() => handleAddFood()}>
               Añadir comida
             </button>
@@ -173,11 +174,14 @@ export default function Index() {
             </button>
           </div>
         </div>
-        <h2 className='text-xl font-display font-bold text-hike-dark pt-6 pb-2'>
+      </section>
+
+      <aside className='lg:col-span-5 lg:sticky lg:top-24 space-y-4'>
+        <h2 className='text-xl font-display font-bold text-hike-dark'>
           Evaluación total
         </h2>
         <NutritionalResults {...nutritionalResult} />
-      </div>
+      </aside>
     </div>
   );
 }

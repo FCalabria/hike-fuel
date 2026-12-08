@@ -118,7 +118,7 @@ export function NutritionalResults({
   };
 
   return (
-    <div className='bg-hike-surface border-hike-pebble border-2 rounded p-1'>
+    <div className='bg-hike-surface border border-hike-pebble rounded-lg p-4 sm:p-5 shadow-sm'>
       {[
         {
           label: 'Densidad calórica',
