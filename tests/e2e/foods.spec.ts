@@ -21,8 +21,10 @@ test.describe('Hike Fuel - Core Flows', () => {
     await expect(page.getByRole('heading', { name: 'Evaluación total' })).toBeVisible();
     await expect(page.getByText('Densidad calórica:')).toBeVisible();
 
-    // Visual snapshot: initial page layout
+    // Visual snapshots: initial page layout, header, and footer
     await expect(page).toHaveScreenshot('initial-page.png');
+    await expect(page.locator('header')).toHaveScreenshot('header.png');
+    await expect(page.locator('footer')).toHaveScreenshot('footer.png');
   });
 
   test('2. should add a new food item card when clicking "Añadir comida"', async ({ page }) => {
@@ -117,5 +119,20 @@ test.describe('Hike Fuel - Core Flows', () => {
     await page.getByLabel('Eliminar comida').first().click();
     await expect(page.getByPlaceholder('Alimento')).toHaveCount(1);
     await expect(page.getByLabel('Eliminar comida')).toHaveCount(0);
+  });
+});
+
+test.describe('Hike Fuel - Mobile Layout', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('should render header, footer, and stacked layout on mobile', async ({ page }) => {
+    await page.goto('/');
+
+    await expect(page.getByRole('heading', { name: /Hike fuel/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Evaluación total' })).toBeVisible();
+
+    await expect(page).toHaveScreenshot('initial-page-mobile.png');
+    await expect(page.locator('header')).toHaveScreenshot('header-mobile.png');
+    await expect(page.locator('footer')).toHaveScreenshot('footer-mobile.png');
   });
 });

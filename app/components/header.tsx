@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useEffect, useRef, useState } from 'react';
-import LogoIcon from '~/icons/logo';
+import { Logo } from '~/components/logo';
 import UserIcon from '~/icons/user';
 
 export function Header() {
@@ -47,19 +47,9 @@ export function Header() {
   return (
     <header className='sticky top-0 z-20 bg-hike-surface/95 backdrop-blur-sm border-b border-hike-pebble'>
       <div className='max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4'>
-        <h1
-          className='text-[26px] sm:text-[30px] font-extrabold tracking-[-0.04em] leading-none'
-          style={{
-            fontFamily:
-              "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
-          }}
-        >
-          <Link to='/' className='flex items-center gap-2.5'>
-            <LogoIcon className='h-8 w-auto shrink-0' />
-            <span>
-              <span className='text-hike-dark'>Hike</span>{' '}
-              <span className='text-hike-amber -ml-[0.16em]'>Fuel</span>
-            </span>
+        <h1>
+          <Link to='/' className='inline-flex items-center'>
+            <Logo />
           </Link>
         </h1>
         <div ref={menuRef} className='ml-auto relative'>
